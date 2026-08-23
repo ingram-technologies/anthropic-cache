@@ -1,0 +1,59 @@
+{
+	"name": "@ingram-tech/anthropic-cache",
+	"version": "1.0.0",
+	"description": "Automatic Anthropic prompt caching for the Vercel AI SDK: one middleware places the cache_control breakpoints on every request. Works on Bedrock too.",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ingram-technologies/anthropic-cache.git"
+	},
+	"homepage": "https://github.com/ingram-technologies/anthropic-cache#readme",
+	"bugs": "https://github.com/ingram-technologies/anthropic-cache/issues",
+	"keywords": [
+		"anthropic",
+		"claude",
+		"prompt-caching",
+		"ai-sdk",
+		"vercel-ai",
+		"bedrock",
+		"middleware"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"sideEffects": false,
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"type-check": "tsc -p tsconfig.json --noEmit",
+		"test": "vitest run",
+		"lint": "oxlint",
+		"format": "oxfmt --write .",
+		"check": "oxlint && oxfmt --check .",
+		"ci": "bun run check && bun run build && bun run type-check && bun run test"
+	},
+	"peerDependencies": {
+		"ai": "^7.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^26.2.0",
+		"ai": "^7.0.18",
+		"oxfmt": "^0.63.0",
+		"oxlint": "^1.78.0",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.10"
+	},
+	"packageManager": "bun@1.3.14",
+	"engines": {
+		"node": ">=20"
+	}
+}
