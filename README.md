@@ -3,12 +3,11 @@
 Automatic prompt caching for Anthropic models through the
 [Vercel AI SDK](https://ai-sdk.dev).
 
-Anthropic's prefix cache is opt-in per request. Without `cache_control`
-breakpoints, every step of an agent loop pays the full input rate on a prompt
-whose prefix — tool definitions, system prompt, conversation so far — has not
-changed since the previous step. This middleware places the breakpoints on
-every request, so caching works without touching a call site. It works on the
-direct API and on Amazon Bedrock, which has no automatic caching at all.
+Anthropic's prefix cache is opt-in per request: without `cache_control`
+breakpoints, every step of an agent loop pays the full input rate on a prefix
+that has not changed since the previous step. This middleware places the
+breakpoints on every request, so no call site needs them. It works on the
+direct API and on Amazon Bedrock, which has no automatic caching.
 
 ```sh
 npm install @ingram-tech/anthropic-cache
@@ -25,8 +24,8 @@ const model = wrapLanguageModel({
 });
 ```
 
-That is the whole integration. `generateText`, `streamText` and agent loops
-built on them get cached prefixes from the second step on.
+`generateText`, `streamText` and agent loops built on them get cached prefixes
+from the second step on.
 
 ## Where the breakpoints go
 
@@ -55,8 +54,8 @@ suits long idle gaps between turns.
 
 Caching only pays when the prefix is byte-stable between requests. A system
 prompt that embeds the current time, or tools whose order changes, defeats it.
-Cache writes are billed at a premium over plain input, so on a one-shot
-request with no follow-up the middleware costs slightly more than it saves.
+Cache writes are billed at a premium over plain input, so a one-shot request
+with no follow-up pays the write premium and reads nothing back.
 
 ## License
 
